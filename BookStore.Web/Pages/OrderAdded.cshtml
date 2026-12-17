@@ -1,0 +1,16 @@
+﻿@page
+@model BookStore.Web.Pages.OrderAddedModel
+@{
+    ViewData["Title"] = "Товар добавлен в заказ";
+}
+
+<div style="font-family: Calibri, sans-serif; max-width: 700px; margin: 40px auto; border: 2px solid #DAA520; border-radius: 6px; padding: 25px; background-color: #FFFFFF; text-align: center;">
+    <h3 style="color: #B8860B; margin-bottom: 15px;">
+        Товар "@Model.Title" по цене @Model.Price руб. добавлен в заказ
+    </h3>
+
+    <a asp-page="/Index"
+       style="display: inline-block; background-color: #B8860B; color: #FFFFFF; text-decoration: none; padding: 10px 25px; border-radius: 4px; font-weight: bold; margin-top: 10px;">
+        Вернуться в каталог
+    </a>
+</div>

@@ -1,0 +1,45 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Каталог книг";
+}
+
+<div style="font-family: Calibri, sans-serif; max-width: 960px; margin: 20px auto; background-color: #FFFFFF;">
+    <div style="background-color: #DAA520; color: #FFFFFF; padding: 15px 20px; border-radius: 5px; margin-bottom: 20px;">
+        <h2 style="margin: 0;">Каталог книжного магазина</h2>
+    </div>
+
+    @foreach (var item in Model.Products)
+    {
+        <div style="border: 1px solid #DAA520; border-radius: 5px; padding: 15px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; background-color: #FFFFFF;">
+            <div style="padding-right: 20px;">
+                <div style="font-size: 14px; color: #555555;">@item.Author</div>
+                <div style="font-size: 18px; font-weight: bold; margin: 4px 0;">@item.Title</div>
+                <div style="font-size: 14px; margin-bottom: 8px;">@(item.Description ?? "Описание отсутствует")</div>
+
+                <div style="font-size: 16px;">
+                    <strong>Цена: </strong>
+                    @if (item.Discount > 0)
+                    {
+                        <s style="color: #777777; margin-right: 8px;">@item.Price.ToString("F2") руб.</s>
+                        <strong style="color: #B8860B;">@item.FinalPrice.ToString("F2") руб.</strong>
+                        <span style="color: #B8860B; font-size: 14px;">(скидка @item.Discount%)</span>
+                    }
+                    else
+                    {
+                        <strong style="color: #B8860B;">@item.Price.ToString("F2") руб.</strong>
+                    }
+                </div>
+            </div>
+
+            <div>
+                <a asp-page="/OrderAdded"
+                   asp-route-title="@item.Title"
+                   asp-route-price="@item.FinalPrice.ToString("F2")"
+                   style="display: inline-block; background-color: #B8860B; color: #FFFFFF; text-decoration: none; padding: 10px 24px; border-radius: 4px; font-weight: bold; white-space: nowrap;">
+                    Заказать
+                </a>
+            </div>
+        </div>
+    }
+</div>

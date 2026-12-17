@@ -1,0 +1,369 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ShopApp</name>
+    </assembly>
+    <members>
+        <member name="T:ShopApp.App">
+            <summary>
+            Interaction logic for App.xaml
+            </summary>
+            <summary>
+            App
+            </summary>
+        </member>
+        <member name="M:ShopApp.App.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="M:ShopApp.App.Main">
+            <summary>
+            Application Entry Point.
+            </summary>
+        </member>
+        <member name="T:ShopApp.CartWindow">
+            <summary>
+            Окно просмотра состава текущего заказа, изменения количества и оформления заказа.
+            </summary>
+            <summary>
+            CartWindow
+            </summary>
+        </member>
+        <member name="M:ShopApp.CartWindow.#ctor(ShopApp.Data.AppDbContext)">
+            <summary>
+            Инициализирует окно просмотра заказа.
+            </summary>
+            <param name="db">Контекст доступа к базе данных.</param>
+        </member>
+        <member name="M:ShopApp.CartWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:ShopApp.Converters.ImageConverter">
+            <summary>
+            Конвертер пути к изображению товара в объект BitmapImage с подстановкой заглушки.
+            </summary>
+        </member>
+        <member name="M:ShopApp.Converters.ImageConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <summary>
+            Преобразует имя файла изображения в BitmapImage. При отсутствии файла возвращает picture.png.
+            </summary>
+            <param name="value">Имя файла или относительный путь к изображению.</param>
+            <param name="targetType">Целевой тип привязки.</param>
+            <param name="parameter">Дополнительный параметр конвертера.</param>
+            <param name="culture">Информация о культуре.</param>
+            <returns>Объект BitmapImage для отображения в интерфейсе.</returns>
+        </member>
+        <member name="M:ShopApp.Converters.ImageConverter.ConvertBack(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <summary>
+            Обратное преобразование не поддерживается.
+            </summary>
+            <param name="value">Значение привязки.</param>
+            <param name="targetType">Целевой тип.</param>
+            <param name="parameter">Дополнительный параметр.</param>
+            <param name="culture">Информация о культуре.</param>
+            <returns>Не возвращает значение, выбрасывает NotSupportedException.</returns>
+        </member>
+        <member name="T:ShopApp.CurrentSession">
+            <summary>
+            Управляет текущим заказом терминала и данными авторизованного пользователя.
+            </summary>
+        </member>
+        <member name="P:ShopApp.CurrentSession.CurrentOrder">
+            <summary>
+            Текущий формируемый заказ покупателя.
+            </summary>
+        </member>
+        <member name="P:ShopApp.CurrentSession.IsAuthorized">
+            <summary>
+            Возвращает true, если пользователь авторизован в системе.
+            </summary>
+        </member>
+        <member name="P:ShopApp.CurrentSession.UserId">
+            <summary>
+            Идентификатор текущего авторизованного пользователя или null для гостя.
+            </summary>
+        </member>
+        <member name="P:ShopApp.CurrentSession.UserFullName">
+            <summary>
+            ФИО текущего пользователя из настроек приложения.
+            </summary>
+        </member>
+        <member name="P:ShopApp.CurrentSession.UserRole">
+            <summary>
+            Роль текущего пользователя из настроек приложения.
+            </summary>
+        </member>
+        <member name="M:ShopApp.CurrentSession.SignIn(ShopApp.Models.User)">
+            <summary>
+            Сохраняет данные авторизованного пользователя в настройки приложения.
+            </summary>
+            <param name="user">Объект авторизованного пользователя.</param>
+        </member>
+        <member name="M:ShopApp.CurrentSession.SignOut">
+            <summary>
+            Очищает данные пользователя в настройках приложения при выходе.
+            </summary>
+        </member>
+        <member name="M:ShopApp.CurrentSession.ResetOrder">
+            <summary>
+            Сбрасывает текущий заказ после оформления или очистки корзины.
+            </summary>
+        </member>
+        <member name="T:ShopApp.Data.AppDbContext">
+            <summary>
+            Сервис доступа к базе данных MS SQL Server для оконного приложения через библиотеку BookStore.Data.
+            </summary>
+        </member>
+        <member name="M:ShopApp.Data.AppDbContext.#ctor(System.String)">
+            <summary>
+            Инициализирует сервис доступа к данным с указанной строкой подключения к MS SQL Server.
+            </summary>
+            <param name="connectionString">Строка подключения к MS SQL Server.</param>
+        </member>
+        <member name="M:ShopApp.Data.AppDbContext.GetProducts">
+            <summary>
+            Возвращает список всех товаров из каталога.
+            </summary>
+        </member>
+        <member name="M:ShopApp.Data.AppDbContext.GetManufacturers">
+            <summary>
+            Возвращает отсортированный список производителей.
+            </summary>
+        </member>
+        <member name="M:ShopApp.Data.AppDbContext.Authenticate(System.String,System.String)">
+            <summary>
+            Проверяет учетные данные пользователя при входе.
+            </summary>
+        </member>
+        <member name="M:ShopApp.Data.AppDbContext.SaveOrder(ShopApp.Models.Order)">
+            <summary>
+            Сохраняет новый заказ в базе данных MS SQL Server.
+            </summary>
+        </member>
+        <member name="M:ShopApp.Data.AppDbContext.GetOrders">
+            <summary>
+            Возвращает список всех заказов для менеджера и администратора.
+            </summary>
+        </member>
+        <member name="M:ShopApp.Data.AppDbContext.GetOrderItems(System.Int32)">
+            <summary>
+            Возвращает список позиций указанного заказа.
+            </summary>
+        </member>
+        <member name="M:ShopApp.Data.AppDbContext.UpdateOrderStatus(System.Int32,System.String,System.Nullable{System.DateTime})">
+            <summary>
+            Обновляет статус и дату доставки заказа.
+            </summary>
+        </member>
+        <member name="T:ShopApp.LoginWindow">
+            <summary>
+            Окно авторизации пользователя в системе терминала.
+            </summary>
+            <summary>
+            LoginWindow
+            </summary>
+        </member>
+        <member name="P:ShopApp.LoginWindow.LoggedInUser">
+            <summary>
+            Пользователь, успешно прошедший проверку логина и пароля.
+            </summary>
+        </member>
+        <member name="M:ShopApp.LoginWindow.#ctor(ShopApp.Data.AppDbContext)">
+            <summary>
+            Инициализирует окно входа в систему.
+            </summary>
+            <param name="db">Контекст доступа к базе данных.</param>
+        </member>
+        <member name="M:ShopApp.LoginWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:ShopApp.MainWindow">
+            <summary>
+            Главное окно терминала для просмотра каталога товаров и формирования заказа.
+            </summary>
+            <summary>
+            MainWindow
+            </summary>
+        </member>
+        <member name="M:ShopApp.MainWindow.#ctor">
+            <summary>
+            Инициализирует главное окно, загружает данные из БД и восстанавливает сессию пользователя.
+            </summary>
+        </member>
+        <member name="M:ShopApp.MainWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:ShopApp.Models.Order">
+            <summary>
+            Модель заказа клиента.
+            </summary>
+        </member>
+        <member name="P:ShopApp.Models.Order.Id">
+            <summary>Уникальный идентификатор заказа.</summary>
+        </member>
+        <member name="P:ShopApp.Models.Order.OrderNumber">
+            <summary>Порядковый номер заказа.</summary>
+        </member>
+        <member name="P:ShopApp.Models.Order.OrderDate">
+            <summary>Дата оформления заказа.</summary>
+        </member>
+        <member name="P:ShopApp.Models.Order.DeliveryDate">
+            <summary>Планируемая или фактическая дата доставки.</summary>
+        </member>
+        <member name="P:ShopApp.Models.Order.UserId">
+            <summary>Идентификатор клиента или null для гостя.</summary>
+        </member>
+        <member name="P:ShopApp.Models.Order.UserName">
+            <summary>ФИО клиента или «Гость».</summary>
+        </member>
+        <member name="P:ShopApp.Models.Order.PickupCode">
+            <summary>Трехзначный код получения заказа.</summary>
+        </member>
+        <member name="P:ShopApp.Models.Order.Status">
+            <summary>Текущий статус заказа.</summary>
+        </member>
+        <member name="P:ShopApp.Models.Order.TotalAmount">
+            <summary>Итоговая стоимость заказа.</summary>
+        </member>
+        <member name="P:ShopApp.Models.Order.OrderItems">
+            <summary>Список товарных позиций в заказе.</summary>
+        </member>
+        <member name="T:ShopApp.Models.OrderItem">
+            <summary>
+            Позиция товара в составе заказа.
+            </summary>
+        </member>
+        <member name="P:ShopApp.Models.OrderItem.Id">
+            <summary>Идентификатор позиции заказа.</summary>
+        </member>
+        <member name="P:ShopApp.Models.OrderItem.OrderId">
+            <summary>Идентификатор заказа.</summary>
+        </member>
+        <member name="P:ShopApp.Models.OrderItem.ProductId">
+            <summary>Идентификатор товара.</summary>
+        </member>
+        <member name="P:ShopApp.Models.OrderItem.Article">
+            <summary>Артикул товара.</summary>
+        </member>
+        <member name="P:ShopApp.Models.OrderItem.ProductName">
+            <summary>Наименование товара.</summary>
+        </member>
+        <member name="P:ShopApp.Models.OrderItem.Author">
+            <summary>Автор книги.</summary>
+        </member>
+        <member name="P:ShopApp.Models.OrderItem.CategoryName">
+            <summary>Наименование категории товара.</summary>
+        </member>
+        <member name="P:ShopApp.Models.OrderItem.ManufacturerName">
+            <summary>Наименование производителя (издательства).</summary>
+        </member>
+        <member name="P:ShopApp.Models.OrderItem.Description">
+            <summary>Описание товара.</summary>
+        </member>
+        <member name="P:ShopApp.Models.OrderItem.Quantity">
+            <summary>Количество единиц товара в позиции.</summary>
+        </member>
+        <member name="P:ShopApp.Models.OrderItem.Price">
+            <summary>Цена за единицу товара с учетом скидки.</summary>
+        </member>
+        <member name="P:ShopApp.Models.OrderItem.Total">
+            <summary>Общая стоимость позиции.</summary>
+        </member>
+        <member name="T:ShopApp.Models.Product">
+            <summary>
+            Модель товара (книги) в каталоге.
+            </summary>
+        </member>
+        <member name="P:ShopApp.Models.Product.Id">
+            <summary>Идентификатор товара.</summary>
+        </member>
+        <member name="P:ShopApp.Models.Product.Article">
+            <summary>Уникальный артикул товара.</summary>
+        </member>
+        <member name="P:ShopApp.Models.Product.Name">
+            <summary>Наименование товара.</summary>
+        </member>
+        <member name="P:ShopApp.Models.Product.Unit">
+            <summary>Единица измерения.</summary>
+        </member>
+        <member name="P:ShopApp.Models.Product.Price">
+            <summary>Базовая цена товара без скидки.</summary>
+        </member>
+        <member name="P:ShopApp.Models.Product.Author">
+            <summary>Автор произведения.</summary>
+        </member>
+        <member name="P:ShopApp.Models.Product.ManufacturerId">
+            <summary>Идентификатор производителя.</summary>
+        </member>
+        <member name="P:ShopApp.Models.Product.ManufacturerName">
+            <summary>Наименование производителя (издательства).</summary>
+        </member>
+        <member name="P:ShopApp.Models.Product.CategoryId">
+            <summary>Идентификатор категории.</summary>
+        </member>
+        <member name="P:ShopApp.Models.Product.CategoryName">
+            <summary>Наименование категории товара.</summary>
+        </member>
+        <member name="P:ShopApp.Models.Product.Discount">
+            <summary>Размер скидки в процентах.</summary>
+        </member>
+        <member name="P:ShopApp.Models.Product.StockQuantity">
+            <summary>Количество доступных единиц на складе.</summary>
+        </member>
+        <member name="P:ShopApp.Models.Product.Description">
+            <summary>Описание товара.</summary>
+        </member>
+        <member name="P:ShopApp.Models.Product.ImagePath">
+            <summary>Имя файла изображения товара.</summary>
+        </member>
+        <member name="P:ShopApp.Models.Product.FinalPrice">
+            <summary>Итоговая цена товара с учетом действующей скидки.</summary>
+        </member>
+        <member name="T:ShopApp.Models.User">
+            <summary>
+            Модель пользователя системы.
+            </summary>
+        </member>
+        <member name="P:ShopApp.Models.User.Id">
+            <summary>Уникальный идентификатор пользователя.</summary>
+        </member>
+        <member name="P:ShopApp.Models.User.FullName">
+            <summary>Фамилия, имя и отчество пользователя.</summary>
+        </member>
+        <member name="P:ShopApp.Models.User.Login">
+            <summary>Логин для входа в систему.</summary>
+        </member>
+        <member name="P:ShopApp.Models.User.PasswordHash">
+            <summary>Хеш пароля пользователя.</summary>
+        </member>
+        <member name="P:ShopApp.Models.User.Role">
+            <summary>Роль пользователя в системе.</summary>
+        </member>
+        <member name="T:ShopApp.OrdersWindow">
+            <summary>
+            Окно просмотра и редактирования заказов для менеджера и администратора.
+            </summary>
+            <summary>
+            OrdersWindow
+            </summary>
+        </member>
+        <member name="M:ShopApp.OrdersWindow.#ctor(ShopApp.Data.AppDbContext)">
+            <summary>
+            Инициализирует окно управления заказами и проверяет права доступа текущего пользователя.
+            </summary>
+            <param name="db">Контекст доступа к базе данных.</param>
+        </member>
+        <member name="M:ShopApp.OrdersWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+    </members>
+</doc>

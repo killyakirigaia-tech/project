@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="BookStore.Api/BookStore.Api.csproj" Id="b3c36cd1-28be-437e-a5bd-f1108d9010d0" />
+  <Project Path="BookStore.Data/BookStore.Data.csproj" Id="75432eab-d956-4efc-896e-271c5c045b99" />
+  <Project Path="BookStore.Web/BookStore.Web.csproj" Id="aaa15128-0b51-4aaf-9344-fcf443afdd82" />
+  <Project Path="ShopApp/ShopApp.csproj" />
+</Solution>

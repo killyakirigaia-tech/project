@@ -1,0 +1,19 @@
+﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+
+namespace BookStore.Data.Models
+{
+    /// <summary>
+    /// Роль пользователя в системе.
+    /// </summary>
+    public class Role
+    {
+        [Key]
+        public int RoleId { get; set; }
+
+        [Required, MaxLength(50)]
+        public string RoleName { get; set; } = string.Empty;
+
+        public ICollection<User> Users { get; set; } = new List<User>();
+    }
+}
